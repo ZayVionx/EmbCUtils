@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<package schemaVersion="1.7.37" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Open-CMSIS-Pack/Open-CMSIS-Pack-Spec/v1.7.37/schema/PACK.xsd">
+  <vendor>ZJY</vendor>
+  <name>EmbEssentials</name>
+  <description>Embedded C diagnostics, compiler support, and data structures for caller-managed storage.</description>
+  <url>https://github.com/ZayVionx/EmbEssentials/</url>
+  <supportContact>https://github.com/ZayVionx/EmbEssentials/issues</supportContact>
+  <license>LICENSE</license>
+
+  <repository type="git">https://github.com/ZayVionx/EmbEssentials.git</repository>
+
+  <releases>
+    <release date="2026-12-06" version="1.0.0">
+      Initial CMSIS-Pack for EmbEssentials.
+    </release>
+  </releases>
+
+  <components>
+    <component Cclass="EmbEssentials" Cversion="1.0.0" Cgroup="Core">
+      <description>Compiler abstraction, compile-time configuration, runtime assertions, and diagnostic logging.</description>
+      <files>
+        <file category="header"     name="emb.h"/>
+        <file category="header"     name="emb_common.h"/>
+        <file category="header"     name="emb_config.h"    attr="config" version="1.0.0"/>
+        <file category="header"     name="emb_arch_port.h" attr="config" version="1.0.0"/>
+      </files>
+
+      <Pre_Include_Global_h>
+#define __RTE_EMBEDDED_C_CORE__         1
+      </Pre_Include_Global_h>
+    </component>
+
+    <component Cclass="EmbEssentials" Cversion="1.0.0" Cgroup="Utilities">
+      <description>Intrusive lists and fixed-capacity FIFOs with single and bulk transfers, peek, queries, and reset. Requires Core.</description>
+      <files>
+        <file category="header"     name="utils/include/emb_list.h"/>
+        <file category="header"     name="utils/include/emb_fifo.h"/>
+
+        <file category="sourceC"    name="utils/source/emb_list.c"/>
+        <file category="sourceC"    name="utils/source/emb_fifo.c"/>
+      </files>
+
+      <Pre_Include_Global_h>
+#define __EMBEDDED_C_USED_UTILS__       1
+      </Pre_Include_Global_h>
+    </component>
+
+    <component Cclass="EmbEssentials" Cversion="1.0.0" Cgroup="Components">
+      <description>Reserved files for button support. No button API is available in this version.</description>
+      <files>
+        <file category="header"     name="component/include/emb_btn.h"/>
+
+        <file category="sourceC"    name="component/source/emb_btn.c"/>
+      </files>
+
+      <Pre_Include_Global_h>
+#define __EMBEDDED_C_USED_COMPONENTS__   1
+      </Pre_Include_Global_h>
+    </component>
+  </components>
+
+</package>
